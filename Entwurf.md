@@ -2,7 +2,7 @@ Es soll selbständig eine Auswahl aus definierten Warnarten getroffen werden. Bs
 
 Die Position des Systems soll in festen Abständen hinsichtlich den geografischen Gegebenheiten, vorallem Höhe und Hangneigung  ausgewertet werden. Die Bewertung erfolgt anhand einer Gefährdungsmatrix. Befindet sich das System an einer Position mit erhöhtem Gefährdungspotential aufgrund des aktuellen eingegebenen Lawinenlageberichts und der an den aktuellen Position vorherrschenden geografischen Gegebenheiten, sollen die gewählten Warnungen ausgelöst werden.
 
-Die Abhängigkeiten dabei ergeben sich wiefolgt:
+Die Abhängigkeiten dabei ergeben sich wie folgt:
 Die Lawinenlagestufe hängt primär von der Höhe ab. Die Gefährdung hängt von Lawinenlagestufe und Hangneigung ab, da ein Lawinenabgang bei stärker geneigten Hängen (v.a. >35°) wahrscheinlicher wird.
 Die Hauptgefahr, also die Schneelage vor der gewarnt wird (z.B. Triebschnee), hängt von der Exposition (Himmelsrichtung) ab und soll ebenfalls ausgegeben werden.
 

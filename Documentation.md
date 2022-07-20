@@ -1,4 +1,4 @@
-# **Map Klasse**
+# **`Map` Klasse**
 ## Zu-Grunde-liegende Karte
 Die Karte wird durch den Konstruktor unter dem Pfad `data/map.txt` geladen. Sie stellt ein Array dar, was aus der Textdatei geladen wird. Die Textdatei muss daher einem strengen Aufbau folgen, um vom Programm akzeptiert zu werden:
 
@@ -20,7 +20,7 @@ z =  3*(1-x)^2*exp(-(x^2) - (y+1)^2) - 10*(x/5 - x^3 - y^5)*exp(-x^2-y^2) - 1/3*
 ![Softwareentwicklung_map](https://user-images.githubusercontent.com/102985804/179988180-dade45e4-84e5-4c11-8e81-e761cbe5bfa9.jpg)
 
 
-# **Enum Doku**
+# **`Enums.cs`**
 In den Enums stehen die Konstanten, die für den jeweiligen Werttyp relevant sind. Ihre Konstantenwerte werden von Null an hochgezählt.
 
 ## Richtung
@@ -33,6 +33,11 @@ Die Himmelsrichtungen gehören alle zu den Directions, weshalb sie sich im Selbe
 
 ## Schneeform
 Die seperaten Schneeprobleme wurden einem Enum SnowProblem zugeordnet. Im folgenden sind die Probleme durch die Schneeformen mit Hilfe der [Wikipedia](https://de.wikipedia.org/wiki/Lawine#Entstehung) erklärt.
+
+`enum SnowProblem
+{
+    Neuschnee, Triebschnee, Nassschnee, Altschnee, Gleitschnee
+}`
 
 ### Neuschnee
 Das Problem mit Neuschnee ist die Menge. Je nach Situation erhöht sich die Lawinengefahr ab 50 oder schon ab 10 cm Neuschnee.
@@ -49,11 +54,6 @@ Ist die Schneeschicht schon alt, besteht sie aus verschiedenen Schneetypen, die 
 
 ### Gleitschnee
 Die durch Gleitschichten ausgelösten Schneebrettlawinen (s.o.) stellen die klassische Gefahr für Skifahrende dar. Eine Gleitschicht entsteht durch den [Nigg-Effekt](https://de.wikipedia.org/wiki/Nigg-Effekt). Demnach bildet sich auf der Schneeoberfläche Reif und die darurch entstehende Gefahrenlage ist schwer einzusehen. Diese Form tritt häufig zu Beginn und am Ende des Winters auf. Ein anderer Grund für Gleitschneelawinen ist glatter Untergrund wie z.B. Grashänge.
-
-`enum SnowProblem
-{
-    Neuschnee, Triebschnee, Nassschnee, Altschnee, Gleitschnee
-}`
 
 ## Gefahrenlevel
 In diesem Enum stehen die fünf [europäischen Gefahrenstufen](https://de.wikipedia.org/wiki/Europ%C3%A4ische_Gefahrenskala_f%C3%BCr_Lawinen). Die Skala existiert seit 1933 und richtet sich hauptsächlich an Wintersportler ausherhalb der Pisten.

@@ -1,3 +1,7 @@
+### Thema
+Es soll ein Warnsystem erstellt werden, um Skitourengeher zu warnen bzw. an ihre Situation zu erinnern, wenn sie sich in eine Gefahrensituation begeben.
+
+### Umsetzung
 Es soll selbständig eine Auswahl aus definierten Warnarten getroffen werden. Bsp. eine einfache Nachricht oder eine Nachricht mit Ton. Zusätzlich soll die Möglichkeit bestehen eine Datei mit Log-Daten der Warnungen anzulegen.
 
 Die Position des Systems soll in festen Abständen hinsichtlich den geografischen Gegebenheiten, vorallem Höhe und Hangneigung  ausgewertet werden. Die Bewertung erfolgt anhand einer Gefährdungsmatrix. Befindet sich das System an einer Position mit erhöhtem Gefährdungspotential aufgrund des aktuellen eingegebenen Lawinenlageberichts und der an den aktuellen Position vorherrschenden geografischen Gegebenheiten, sollen die gewählten Warnungen ausgelöst werden.

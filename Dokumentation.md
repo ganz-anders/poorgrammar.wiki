@@ -1,8 +1,8 @@
-# **`AvalancheLevel_Height` Doku**
+# **`AvalancheLevel_Height`**
 Fasst die Daten für die Lawinenlagestufe (Variable vom Typ `AvalancheLevel`) und zugehörige Höhenobergrenze (Typ `int`) in einem Typ zusammen, um Variablen vom Typ `AvalancheLevel_Height` in generischen Datentypen (v.A. `List<T>`) verwenden zu können. Enthält außerdem einen Konstruktor für die einfache Benutzung.
 
 
-# **`AvalancheStatusReport` Doku**
+# **`AvalancheStatusReport`**
 ## Konstruktoren
 * `public AvalancheStatusReport()` Füllt den Lawinenlagebericht durch die manuelle Eingabe der Daten durch den Nutzenden. Fragt als erstes nach der Existenz von Unterteilung(en) in höhenabhängige Gefahrenstufen. Danach wird für diese Stufen die Gefahrenstufe und die Höhenobergrenze, bis zu der diese gilt, eingelesen. Die Daten werden gespeichert und für die nächsten Höhenstufen überprüft. Abschließend erfolgt das Einlesen der Schneeprobleme, für jede Himmelsrichtung.
 * `public AvalancheStatusReport(object test)` Füllung mit beispielhaftem Lawinenlagebericht (Lawinenlagebericht, der im Wiki unter Entwurf/Umsetzung zu finden ist)
@@ -18,7 +18,7 @@ Fasst die Daten für die Lawinenlagestufe (Variable vom Typ `AvalancheLevel`) un
 * `public List<SnowProblem> getSnowProblem_Direction(Direction direction)` gibt Liste der in der übergeben Richtung vorherschenden Schneeprobleme wieder (kann auch leer sein). Durch Auswahl und Rückgabe des passenden Eintrags aus `SnowProblem_Direction` 
 
 
-# **`AvalancheWarnSystem` Doku**
+# **`AvalancheWarnSystem`**
 ## Konstruktoren
 * `public AvalancheWarnSystem()` Standard-Konstruktor der Klasse. Erstellt neue Risiko Matrix (`RiskMatrixFromText`), erstellt neuen Lawinenlagebericht ( dessen Konstruktor `new AvalancheStatusReport()`) und neue Karte (`new Map()`) und ruft dann die Methode zum Einstellen der Warnungen auf (`ConfigurateWarnings`).  
 * `public AvalancheWarnSystem(object test)` Konstruktor, der bewirkt, dass der vorimplementierte Test-Lawinenlagebericht geladen wird. Wie Standard-Konstruktor nur wird der Lawinenlagebericht mit dem Konstruktor `new AvalancheStatusReport(test)`  
@@ -42,7 +42,7 @@ Fasst die Daten für die Lawinenlagestufe (Variable vom Typ `AvalancheLevel`) un
 * `private RiskLevel[][] RiskMatrixFromTxt(string path)` liest die unter dem übergebenen Dateipfad (`path`) liegende Datei ein und gibt eine Risiko-Matrix zurück. Wird vom Konstruktor verwendet um das Feld `RiskMatrix` zu füllen. Die Datei muss genau vier zeilen, mit je genau fünf durch Komma getrennten Werten zwischen eins und fünf enthalten.
 
 
-# **`Enums` Doku**
+# **`Enums`**
 In den Enums stehen die Konstanten, die für den jeweiligen Werttyp relevant sind. Ihre Konstantenwerte werden von Null an hochgezählt.
 
 * `Direction`
@@ -85,7 +85,7 @@ Hier sind die verschiedenen Risiken für Skitourende aufgelistet.
 
 
 
-# **`Logging` Doku**
+# **`Logging`**
 Hier werden die Daten für den späteren Abruf in einer Datei gespeichert.
 ## Konstruktor
 * `public Logging(string filepath)` - Konstruktor der Klasse, notwendig bevor Methoden ausgeführt werden können, da filepath gefüllt sein muss.
@@ -96,7 +96,7 @@ Hier werden die Daten für den späteren Abruf in einer Datei gespeichert.
 * `public static void LogWarning(object? caller,RiskEventArgs args)` schreibt die gesendeten Lawinenwarnungen in die Dateiunter `filepath`. Gibt eine Warnung wenn das nicht möglich ist.
 
 
-# **`Map` Klasse Doku**
+# **`Map`**
 ## Konstruktor
 * `public Map()`
 liest die Karte aus dem direkt im Konstruktor gespeicherten Pfad `const string fileaddress="data/map.txt"` ein und füllt die Felder der Klasse. Mehr im Abschnitt "Zu-Grunde-liegende Karte"
@@ -133,7 +133,7 @@ z =  3*(1-x)^2*exp(-(x^2) - (y+1)^2) - 10*(x/5 - x^3 - y^5)*exp(-x^2-y^2) - 1/3*
 ![Softwareentwicklung_map](https://user-images.githubusercontent.com/102985804/179988180-dade45e4-84e5-4c11-8e81-e761cbe5bfa9.jpg)
 
 
-# **`Position` Doku**
+# **`Position`**
 Feld, dass die Werte für geographische Länge (longitude, x-Wert, Rechtswert, Ost-West, ...) und Breite (latitude, y-Wert, Hochwert, Nord-Süd,  ...) zur Verwendung in generischen Datentypen in einer Variable zusammenfasst. Enthält für einfache Benutzung Konstruktor und ToString() Methode für die unkomplizierte Ausgabe.
 ## Konstruktoren
 * `public Position(int x, int y)`
@@ -141,16 +141,16 @@ Feld, dass die Werte für geographische Länge (longitude, x-Wert, Rechtswert, O
 * `public override string ToString()` gibt String mit der Position in der Form "O"(x-Wert)"N"(y-Wert) zurück .
 
 
-# **`PositionChangedEventArgs` Doku**
+# **`PositionChangedEventArgs`**
 Von `EventArgs` abgeleitete Klasse, die die wichtigsten Informationen Zeit und Position enthält. Enthält Konstruktor der Signatur `public PositionChangedEventArgs(Position position, DateTime time)`. Ein Objekt dieser Klasse wird, wenn das zugehörige Event ausgelöst wird, als Argument an die passnede Logging Funktion weitergegeben.
 
 
-# **`RiskEventArgs` Doku**
+# **`RiskEventArgs`**
 Von `EventArgs` abgeleitete Klasse, die die aktuelle Position, Zeit, eine Liste der Schneeprobleme und das persönliche Gefährdungslevel enthält. Die Klasse besitzt einen  Konstruktor der Signatur `public RiskEventArgs(Position position, DateTime time, RiskLevel riskLevel, List<SnowProblem> snowProblems)`. Ein Objekt dieser Klasse wird, wenn das zugehörige Event ausgelöst wird, als Argument an die passende Warnfunktion weitergegeben.
 
 
-# **`Warnings` Doku**
-Hier sind die verschiedenen Warnungen an die Skitourenden programiert. Werden durch das `Event` `OnRisk` ausgelöst, wenn verknüpft.
+# **`Warnings`**
+Hier sind die verschiedenen Warnungen an die Skitourenden implementiert. Werden durch das `Event` `OnRisk` ausgelöst, wenn verknüpft.
 ## Methoden
 * `public static void PushMessage(object? caller,RiskEventArgs args)` liefert eine Nachricht an die Console gefüllt mit dem Wortlaut der Warnung, der aktuellen Zeit und Position sowie der Risikostufe für Lawinenabgang und dem zugehörigen Schneeproblem.  
 * `public static void Sound(object? caller,RiskEventArgs args)` löst einen Piepton aus.
@@ -158,5 +158,5 @@ Eine Nachricht mit Ton und Text wäre folglich eine Kombination aus beidem.
 * `public static void MessagewithFlashingLight(object? caller,RiskEventArgs args)` gibt eine Blinknachricht. Sie leuchtet fünf Mal abwechselnd rot (Intervall von 100ms) und schwarz (Intervall von 50ms). Ruft anschließend eine `PushMessage` auf.
 
 
-# **`WorkingPosition` Doku**
+# **`WorkingPosition`**
 Enthält Feld der Klasse bzw `struct` `Position` und eine einen `int` Wert `time`, der repräsentiert, wie lange diese Position unverändert (Nutzer und System an dieser Stelle) bleibt. Von `SimulationSystem` genutzt um Route (`Queue` aus `WorkingPosition`s) zu speichern und zu verabeiten. Enthält Konstruktor der Signatur `public WorkingPosition(int time, int x, int y)`

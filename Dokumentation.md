@@ -84,7 +84,7 @@ Hier werden die Daten für den späteren Abruf in einer Datei gespeichert.
 # **`Map` Klasse Doku**
 ## Konstruktor
 `public Map()`
-liest die Karte aus dem direkt im Konstruktor gespeicherten Pfad `const string fileaddress="data/map.txt"` ein und füllt die Felder der Klasse. 
+liest die Karte aus dem direkt im Konstruktor gespeicherten Pfad `const string fileaddress="data/map.txt"` ein und füllt die Felder der Klasse. Mehr im Abschnitt "Zu-Grunde-liegende Karte"
 ## Felder
 * `private const float Grid=250.0f;` //Gitter in m  
 * `private Position NWReference;` //Referenz Punkt am Nord-West Ende der Karte  

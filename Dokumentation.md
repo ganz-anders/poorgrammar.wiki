@@ -1,4 +1,4 @@
-# **`Map` Klasse**
+# **`Map` Klasse Doku**
 ## Konstruktor
 `public Map()`
 liest die Karte aus dem direkt im Konstruktor gespeicherten Pfad `const string fileaddress="data/map.txt"` ein und füllt die Felder der Klasse. 
@@ -35,7 +35,7 @@ z =  3*(1-x)^2*exp(-(x^2) - (y+1)^2) - 10*(x/5 - x^3 - y^5)*exp(-x^2-y^2) - 1/3*
 ![Softwareentwicklung_map](https://user-images.githubusercontent.com/102985804/179988180-dade45e4-84e5-4c11-8e81-e761cbe5bfa9.jpg)
 
 
-# **`Enums.cs`**
+# **`Enums` Doku**
 In den Enums stehen die Konstanten, die für den jeweiligen Werttyp relevant sind. Ihre Konstantenwerte werden von Null an hochgezählt.
 
 ## Richtung

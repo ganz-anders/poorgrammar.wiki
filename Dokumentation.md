@@ -4,24 +4,24 @@ Fasst die Daten für die Lawinenlagestufe (Variable vom Typ `AvalancheLevel`) un
 
 # **`AvalancheStatusReport` Doku**
 ## Konstruktoren
-*`public AvalancheStatusReport()` Füllt den Lawinenlagebericht durch die manuelle Eingabe der Daten durch den Nutzenden. Fragt als erstes nach der Existenz von Unterteilung(en) in höhenabhängige Gefahrenstufen. Danach wird für diese Stufen die Gefahrenstufe und die Höhenobergrenze, bis zu der diese gilt, eingelesen. Die Daten werden gespeichert und für die nächsten Höhenstufen überprüft. Abschließend erfolgt das Einlesen der Schneeprobleme, für jede Himmelsrichtung.
-*`public AvalancheStatusReport(object test)` Füllung mit beispielhaftem Lawinenlagebericht (Lawinenlagebericht, der im Wiki unter Entwurf/Umsetzung zu finden ist)
+* `public AvalancheStatusReport()` Füllt den Lawinenlagebericht durch die manuelle Eingabe der Daten durch den Nutzenden. Fragt als erstes nach der Existenz von Unterteilung(en) in höhenabhängige Gefahrenstufen. Danach wird für diese Stufen die Gefahrenstufe und die Höhenobergrenze, bis zu der diese gilt, eingelesen. Die Daten werden gespeichert und für die nächsten Höhenstufen überprüft. Abschließend erfolgt das Einlesen der Schneeprobleme, für jede Himmelsrichtung.
+* `public AvalancheStatusReport(object test)` Füllung mit beispielhaftem Lawinenlagebericht (Lawinenlagebericht, der im Wiki unter Entwurf/Umsetzung zu finden ist)
 
 ## Felder
-*`private List<AvalancheLevel_Height> AvalancheLevel_ac2Height` Liste aus höhenabhängigen Lawinenlagestufen (siehe `AvalancheLevel_Height`) - enthält damit den Kerninhalt eines Lawinenlageberichts. Die Obergrenze des letzten Eintrags (oberste Stufe) ist immer 9000(m) da es keine höheren Berge gibt.
-*`private Dictionary<Direction, List<SnowProblem>> SnowProblem_Direction` Feld, das für jede Himmelsrichtung eine Liste, der dort auftretenden Schneeprobleme enthält. (siehe `SnowProblem`)
+* `private List<AvalancheLevel_Height> AvalancheLevel_ac2Height` Liste aus höhenabhängigen Lawinenlagestufen (siehe `AvalancheLevel_Height`) - enthält damit den Kerninhalt eines Lawinenlageberichts. Die Obergrenze des letzten Eintrags (oberste Stufe) ist immer 9000(m) da es keine höheren Berge gibt.
+* `private Dictionary<Direction, List<SnowProblem>> SnowProblem_Direction` Feld, das für jede Himmelsrichtung eine Liste, der dort auftretenden Schneeprobleme enthält. (siehe `SnowProblem`)
 
 ## Methoden
-*`public void printReport()` gibt den kompletten Lawinenlagebericht an die Konsole aus.
-*`public void printReport(string filepath)` schreibt den Lawinenlagebericht in die Protokoll Datei unter dem Dateipfad (`filepath`).
-*`public AvalancheLevel getAvalancheLevel_Height(int height)` gibt die Lagestufe wieder, die in der übergebenen Höhe vorherscht. Prüft dafür in welcher höhenabhängigen Lawinenwarnstufe aus `AvalancheLevel_ac2Height` man sich aktuell befindet. Beschränkung auf 9000m (siehe oben)
-*`public List<SnowProblem> getSnowProblem_Direction(Direction direction)` gibt Liste der in der übergeben Richtung vorherschenden Schneeprobleme wieder (kann auch leer sein). Durch Auswahl und Rückgabe des passenden Eintrags aus `SnowProblem_Direction` 
+* `public void printReport()` gibt den kompletten Lawinenlagebericht an die Konsole aus.
+* `public void printReport(string filepath)` schreibt den Lawinenlagebericht in die Protokoll Datei unter dem Dateipfad (`filepath`).
+* `public AvalancheLevel getAvalancheLevel_Height(int height)` gibt die Lagestufe wieder, die in der übergebenen Höhe vorherscht. Prüft dafür in welcher höhenabhängigen Lawinenwarnstufe aus `AvalancheLevel_ac2Height` man sich aktuell befindet. Beschränkung auf 9000m (siehe oben)
+* `public List<SnowProblem> getSnowProblem_Direction(Direction direction)` gibt Liste der in der übergeben Richtung vorherschenden Schneeprobleme wieder (kann auch leer sein). Durch Auswahl und Rückgabe des passenden Eintrags aus `SnowProblem_Direction` 
 
 
 # **`Enums` Doku**
 In den Enums stehen die Konstanten, die für den jeweiligen Werttyp relevant sind. Ihre Konstantenwerte werden von Null an hochgezählt.
 
-## `Direction`
+* `Direction`
 Die Himmelsrichtungen gehören alle zu den Directions, weshalb sie sich im Selben Enum befinden. Den vier Himmelsrichtungen wurden zur Differenzierung und damit genaueren Bestimmung der Lawinenlage Unterrichtungen zugeordnet. Diese liegen jeweils mittig zwischen den beiden äußeren Richtungen.
 
 `enum Direction
@@ -29,7 +29,7 @@ Die Himmelsrichtungen gehören alle zu den Directions, weshalb sie sich im Selbe
     N,NO,O,SO,S,SW,W,NW
 }`
 
-## `SnowProblem`
+* `SnowProblem`
 Die seperaten Schneeprobleme wurden einem Enum SnowProblem zugeordnet. Im folgenden sind die Probleme durch die Schneeformen mit Hilfe der [Wikipedia](https://de.wikipedia.org/wiki/Lawine#Entstehung) erklärt.
 
 `enum SnowProblem
@@ -53,7 +53,7 @@ Ist die Schneeschicht schon alt, besteht sie aus verschiedenen Schneetypen, die 
 ### Gleitschnee
 Die durch Gleitschichten ausgelösten Schneebrettlawinen (s.o.) stellen die klassische Gefahr für Skifahrende dar. Eine Gleitschicht entsteht durch den [Nigg-Effekt](https://de.wikipedia.org/wiki/Nigg-Effekt). Demnach bildet sich auf der Schneeoberfläche Reif und die darurch entstehende Gefahrenlage ist schwer einzusehen. Diese Form tritt häufig zu Beginn und am Ende des Winters auf. Ein anderer Grund für Gleitschneelawinen ist glatter Untergrund wie z.B. Grashänge.
 
-## `AvalancheLevel`
+* `AvalancheLevel`
 In diesem Enum stehen die fünf [europäischen Gefahrenstufen](https://de.wikipedia.org/wiki/Europ%C3%A4ische_Gefahrenskala_f%C3%BCr_Lawinen). Die Skala existiert seit 1933 und richtet sich hauptsächlich an Wintersportler ausherhalb der Pisten.
 
 `enum AvalancheLevel
@@ -61,7 +61,7 @@ In diesem Enum stehen die fünf [europäischen Gefahrenstufen](https://de.wikipe
     gering, mäßig, erheblich, groß, sehr_groß
 }`
 
-## `Risklevel`
+* `Risklevel`
 Hier sind die verschiedenen Risiken für Skitourende aufgelistet.
 
 `enum RiskLevel
@@ -73,17 +73,17 @@ Hier sind die verschiedenen Risiken für Skitourende aufgelistet.
 # **`Logging` Doku**
 Hier werden die Daten für den späteren Abruf in einer Datei gespeichert.
 ## Konstruktor
-`public Logging(string filepath)` - Konstruktor der Klasse, notwendig bevor Methoden ausgeführt werden können, da filepath gefüllt sein muss.
+* `public Logging(string filepath)` - Konstruktor der Klasse, notwendig bevor Methoden ausgeführt werden können, da filepath gefüllt sein muss.
 ## Felder
-`private static string? Filepath` ist der Dateipfad unter der die Log-datei geschrieben wird.
+* `private static string? Filepath` ist der Dateipfad unter der die Log-datei geschrieben wird.
 ## Methoden
-`public static void LogPosition(object? caller, PositionChangedEventArgs args)` schreibt die Position mit Länge, Breite und aktueller Zeit in die Datei unter `filepath`, wird durch zugehöriges Event OnPositionChanged ausgelöst, wenn verknüpft. Gibt eine Warnung wenn das nicht möglich ist.  
-`public static void LogWarning(object? caller,RiskEventArgs args)` schreibt die gesendeten Lawinenwarnungen in die Dateiunter `filepath`. Gibt eine Warnung wenn das nicht möglich ist.
+* `public static void LogPosition(object? caller, PositionChangedEventArgs args)` schreibt die Position mit Länge, Breite und aktueller Zeit in die Datei unter `filepath`, wird durch zugehöriges Event OnPositionChanged ausgelöst, wenn verknüpft. Gibt eine Warnung wenn das nicht möglich ist.  
+* `public static void LogWarning(object? caller,RiskEventArgs args)` schreibt die gesendeten Lawinenwarnungen in die Dateiunter `filepath`. Gibt eine Warnung wenn das nicht möglich ist.
 
 
 # **`Map` Klasse Doku**
 ## Konstruktor
-`public Map()`
+* `public Map()`
 liest die Karte aus dem direkt im Konstruktor gespeicherten Pfad `const string fileaddress="data/map.txt"` ein und füllt die Felder der Klasse. Mehr im Abschnitt "Zu-Grunde-liegende Karte"
 ## Felder
 * `private const float Grid=250.0f;` //Gitter in m  
@@ -121,9 +121,7 @@ z =  3*(1-x)^2*exp(-(x^2) - (y+1)^2) - 10*(x/5 - x^3 - y^5)*exp(-x^2-y^2) - 1/3*
 # **`Warnings` Doku**
 Hier sind die verschiedenen Warnungen an die Skitourenden programiert. Werden durch das `Event` `OnRisk` ausgelöst, wenn verknüpft.
 ## Methoden
-`public static void PushMessage(object? caller,RiskEventArgs args)` liefert eine Nachricht an die Console gefüllt mit dem Wortlaut der Warnung, der aktuellen Zeit und Position sowie der Risikostufe für Lawinenabgang und dem zugehörigen Schneeproblem.  
-`public static void Sound(object? caller,RiskEventArgs args)` löst einen Piepton aus.
+* `public static void PushMessage(object? caller,RiskEventArgs args)` liefert eine Nachricht an die Console gefüllt mit dem Wortlaut der Warnung, der aktuellen Zeit und Position sowie der Risikostufe für Lawinenabgang und dem zugehörigen Schneeproblem.  
+* `public static void Sound(object? caller,RiskEventArgs args)` löst einen Piepton aus.
 Eine Nachricht mit Ton und Text wäre folglich eine Kombination aus beidem.  
-`public static void MessagewithFlashingLight(object? caller,RiskEventArgs args)` gibt eine Blinknachricht. Sie leuchtet fünf Mal abwechselnd rot (Intervall von 100ms) und schwarz (Intervall von 50ms). Ruft anschließend eine `PushMessage` auf.
-
-
+* `public static void MessagewithFlashingLight(object? caller,RiskEventArgs args)` gibt eine Blinknachricht. Sie leuchtet fünf Mal abwechselnd rot (Intervall von 100ms) und schwarz (Intervall von 50ms). Ruft anschließend eine `PushMessage` auf.

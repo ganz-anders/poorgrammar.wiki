@@ -141,6 +141,10 @@ Feld, dass die Werte für geographische Länge (longitude, x-Wert, Rechtswert, O
 * `public override string ToString()` gibt String mit der Position in der Form "O"(x-Wert)"N"(y-Wert) zurück .
 
 
+# **`PositionChangedEventArgs` Doku**
+Von `EventArgs` abgeleitete Klasse, die die wichtigsten Informationen Zeit und Position enthält. Enthält Konstruktor der Signatur `public PositionChangedEventArgs(Position position, DateTime time)`. Ein Objekt dieser Klasse wird, wenn das zugehörige Event ausgelöst wird, als Argument an die passnede Logging Funktion weitergegeben.
+
+
 # **`Warnings` Doku**
 Hier sind die verschiedenen Warnungen an die Skitourenden programiert. Werden durch das `Event` `OnRisk` ausgelöst, wenn verknüpft.
 ## Methoden

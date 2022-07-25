@@ -4,18 +4,18 @@ Fasst die Daten für die Lawinenlagestufe (Variable vom Typ `AvalancheLevel`) un
 
 # **`AvalancheStatusReport` Doku**
 ## Konstruktoren
-`public AvalancheStatusReport()` Füllt den Lawinenlagebericht durch die manuelle Eingabe der Daten durch den Nutzenden. Fragt als erstes nach der Existenz von Unterteilung(en) in höhenabhängige Gefahrenstufen. Danach wird für diese Stufen die Gefahrenstufe und die Höhenobergrenze, bis zu der diese gilt, eingelesen. Die Daten werden gespeichert und für die nächsten Höhenstufen überprüft. Abschließend erfolgt das Einlesen der Schneeprobleme, für jede Himmelsrichtung.
-`public AvalancheStatusReport(object test)` Füllung mit beispielhaftem Lawinenlagebericht (Lawinenlagebericht, der im Wiki unter Entwurf/Umsetzung zufinden ist)
+*`public AvalancheStatusReport()` Füllt den Lawinenlagebericht durch die manuelle Eingabe der Daten durch den Nutzenden. Fragt als erstes nach der Existenz von Unterteilung(en) in höhenabhängige Gefahrenstufen. Danach wird für diese Stufen die Gefahrenstufe und die Höhenobergrenze, bis zu der diese gilt, eingelesen. Die Daten werden gespeichert und für die nächsten Höhenstufen überprüft. Abschließend erfolgt das Einlesen der Schneeprobleme, für jede Himmelsrichtung.
+*`public AvalancheStatusReport(object test)` Füllung mit beispielhaftem Lawinenlagebericht (Lawinenlagebericht, der im Wiki unter Entwurf/Umsetzung zu finden ist)
 
 ## Felder
-`private List<AvalancheLevel_Height> AvalancheLevel_ac2Height` Liste aus höhenabhängigen Lawinenlagestufen (siehe `AvalancheLevel_Height`) - enthält damit den Kerninhalt eines Lawinenlageberichts. Die Obergrenze des letzten Eintrags (oberste Stufe) ist immer 9000(m) da es keine höheren Berge gibt.
-`private Dictionary<Direction, List<SnowProblem>> SnowProblem_Direction` Feld, das für jede Himmelsrichtung eine Liste, der dort auftretenden Schneeprobleme enthält. (siehe `SnowProblem`)
+*`private List<AvalancheLevel_Height> AvalancheLevel_ac2Height` Liste aus höhenabhängigen Lawinenlagestufen (siehe `AvalancheLevel_Height`) - enthält damit den Kerninhalt eines Lawinenlageberichts. Die Obergrenze des letzten Eintrags (oberste Stufe) ist immer 9000(m) da es keine höheren Berge gibt.
+*`private Dictionary<Direction, List<SnowProblem>> SnowProblem_Direction` Feld, das für jede Himmelsrichtung eine Liste, der dort auftretenden Schneeprobleme enthält. (siehe `SnowProblem`)
 
 ## Methoden
-`public void printReport()` gibt den kompletten Lawinenlagebericht an die Konsole aus.
-`public void printReport(string filepath)` schreibt den Lawinenlagebericht in die Protokoll Datei unter dem Dateipfad (`filepath`).
-`public AvalancheLevel getAvalancheLevel_Height(int height)` gibt die Lagestufe wieder, die in der übergebenen Höhe vorherscht. Prüft dafür in welcher höhenabhängigen Lawinenwarnstufe aus `AvalancheLevel_ac2Height` man sich aktuell befindet. Beschränkung auf 9000m (siehe oben)
-`public List<SnowProblem> getSnowProblem_Direction(Direction direction)` gibt Liste der in der übergeben Richtung vorherschenden Schneeprobleme wieder (kann auch leer sein). Durch Auswahl und Rückgabe des passenden Eintrags aus `SnowProblem_Direction` 
+*`public void printReport()` gibt den kompletten Lawinenlagebericht an die Konsole aus.
+*`public void printReport(string filepath)` schreibt den Lawinenlagebericht in die Protokoll Datei unter dem Dateipfad (`filepath`).
+*`public AvalancheLevel getAvalancheLevel_Height(int height)` gibt die Lagestufe wieder, die in der übergebenen Höhe vorherscht. Prüft dafür in welcher höhenabhängigen Lawinenwarnstufe aus `AvalancheLevel_ac2Height` man sich aktuell befindet. Beschränkung auf 9000m (siehe oben)
+*`public List<SnowProblem> getSnowProblem_Direction(Direction direction)` gibt Liste der in der übergeben Richtung vorherschenden Schneeprobleme wieder (kann auch leer sein). Durch Auswahl und Rückgabe des passenden Eintrags aus `SnowProblem_Direction` 
 
 
 # **`Enums` Doku**
@@ -53,7 +53,7 @@ Ist die Schneeschicht schon alt, besteht sie aus verschiedenen Schneetypen, die 
 ### Gleitschnee
 Die durch Gleitschichten ausgelösten Schneebrettlawinen (s.o.) stellen die klassische Gefahr für Skifahrende dar. Eine Gleitschicht entsteht durch den [Nigg-Effekt](https://de.wikipedia.org/wiki/Nigg-Effekt). Demnach bildet sich auf der Schneeoberfläche Reif und die darurch entstehende Gefahrenlage ist schwer einzusehen. Diese Form tritt häufig zu Beginn und am Ende des Winters auf. Ein anderer Grund für Gleitschneelawinen ist glatter Untergrund wie z.B. Grashänge.
 
-## `AvanlancheLevel`
+## `AvalancheLevel`
 In diesem Enum stehen die fünf [europäischen Gefahrenstufen](https://de.wikipedia.org/wiki/Europ%C3%A4ische_Gefahrenskala_f%C3%BCr_Lawinen). Die Skala existiert seit 1933 und richtet sich hauptsächlich an Wintersportler ausherhalb der Pisten.
 
 `enum AvalancheLevel
@@ -73,9 +73,9 @@ Hier sind die verschiedenen Risiken für Skitourende aufgelistet.
 # **`Logging` Doku**
 Hier werden die Daten für den späteren Abruf in einer Datei gespeichert.
 ## Konstruktor
-`public Logging(string filepath)` - Konstruktor der Klasse Warning, notwendig bevor Methoden ausgeführt werden können, da filepath gefüllt sein muss.
+`public Logging(string filepath)` - Konstruktor der Klasse, notwendig bevor Methoden ausgeführt werden können, da filepath gefüllt sein muss.
 ## Felder
-`private static string? Filepath;` ist der Dateipfad unter der die Log-datei geschrieben wird.
+`private static string? Filepath` ist der Dateipfad unter der die Log-datei geschrieben wird.
 ## Methoden
 `public static void LogPosition(object? caller, PositionChangedEventArgs args)` schreibt die Position mit Länge, Breite und aktueller Zeit in die Datei unter `filepath`, wird durch zugehöriges Event OnPositionChanged ausgelöst, wenn verknüpft. Gibt eine Warnung wenn das nicht möglich ist.  
 `public static void LogWarning(object? caller,RiskEventArgs args)` schreibt die gesendeten Lawinenwarnungen in die Dateiunter `filepath`. Gibt eine Warnung wenn das nicht möglich ist.

@@ -94,10 +94,13 @@ Hier sind die verschiedenen Warnungen an die Skitourenden programiert. Werden du
 Eine Nachricht mit Ton und Text wäre folglich eine Kombination aus beidem.  
 `public static void MessagewithFlashingLight(object? caller,RiskEventArgs args)` gibt eine Blinknachricht. Sie leuchtet fünf Mal abwechselnd rot (Intervall von 100ms) und schwarz (Intervall von 50ms). Ruft anschließend eine `PushMessage` auf.
 
-# **`Warnings` Doku**
-Hier sind die verschiedenen Warnungen an die Skitourenden programiert. Werden durch das `Event` `OnRisk` ausgelöst, wenn verknüpft.
+# **`Logging` Doku**
+Hier werden die Daten für den späteren Abruf in einer Datei gespeichert.
+## Konstruktor
+`public Logging(string filepath)` - Konstruktor der Klasse Warning, notwendig bevor Methoden ausgeführt werden können, da filepath gefüllt sein muss.
+## Felder
+`private static string? Filepath;` ist der Dateipfad unter der die Log-datei geschrieben wird.
 ## Methoden
-`public static void PushMessage(object? caller,RiskEventArgs args)` liefert eine Nachricht an die Console gefüllt mit dem Wortlaut der Warnung, der aktuellen Zeit und Position sowie der Risikostufe für Lawinenabgang und dem zugehörigen Schneeproblem.  
-`public static void Sound(object? caller,RiskEventArgs args)` löst einen Piepton aus.
-Eine Nachricht mit Ton und Text wäre folglich eine Kombination aus beidem.  
-`public static void MessagewithFlashingLight(object? caller,RiskEventArgs args)` gibt eine Blinknachricht. Sie leuchtet fünf Mal abwechselnd rot (Intervall von 100ms) und schwarz (Intervall von 50ms). Ruft anschließend eine `PushMessage` auf.
+`public static void LogPosition(object? caller, PositionChangedEventArgs args)` schreibt die Position mit Länge, Breite und aktueller Zeit in die Datei unter `filepath`, wird durch zugehöriges Event OnPositionChanged ausgelöst, wenn verknüpft. Gibt eine Warnung wenn das nicht möglich ist.  
+`public static void LogWarning(object? caller,RiskEventArgs args)` schreibt die gesendeten Lawinenwarnungen in die Dateiunter `filepath`. Gibt eine Warnung wenn das nicht möglich ist.
+

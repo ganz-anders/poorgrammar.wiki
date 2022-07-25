@@ -38,7 +38,7 @@ z =  3*(1-x)^2*exp(-(x^2) - (y+1)^2) - 10*(x/5 - x^3 - y^5)*exp(-x^2-y^2) - 1/3*
 # **`Enums` Doku**
 In den Enums stehen die Konstanten, die für den jeweiligen Werttyp relevant sind. Ihre Konstantenwerte werden von Null an hochgezählt.
 
-## Richtung
+## `Direction`
 Die Himmelsrichtungen gehören alle zu den Directions, weshalb sie sich im Selben Enum befinden. Den vier Himmelsrichtungen wurden zur Differenzierung und damit genaueren Bestimmung der Lawinenlage Unterrichtungen zugeordnet. Diese liegen jeweils mittig zwischen den beiden äußeren Richtungen.
 
 `enum Direction
@@ -46,7 +46,7 @@ Die Himmelsrichtungen gehören alle zu den Directions, weshalb sie sich im Selbe
     N,NO,O,SO,S,SW,W,NW
 }`
 
-## Schneeform
+## `SnowProblem`
 Die seperaten Schneeprobleme wurden einem Enum SnowProblem zugeordnet. Im folgenden sind die Probleme durch die Schneeformen mit Hilfe der [Wikipedia](https://de.wikipedia.org/wiki/Lawine#Entstehung) erklärt.
 
 `enum SnowProblem
@@ -70,7 +70,7 @@ Ist die Schneeschicht schon alt, besteht sie aus verschiedenen Schneetypen, die 
 ### Gleitschnee
 Die durch Gleitschichten ausgelösten Schneebrettlawinen (s.o.) stellen die klassische Gefahr für Skifahrende dar. Eine Gleitschicht entsteht durch den [Nigg-Effekt](https://de.wikipedia.org/wiki/Nigg-Effekt). Demnach bildet sich auf der Schneeoberfläche Reif und die darurch entstehende Gefahrenlage ist schwer einzusehen. Diese Form tritt häufig zu Beginn und am Ende des Winters auf. Ein anderer Grund für Gleitschneelawinen ist glatter Untergrund wie z.B. Grashänge.
 
-## Gefahrenlevel
+## `AvanlancheLevel`
 In diesem Enum stehen die fünf [europäischen Gefahrenstufen](https://de.wikipedia.org/wiki/Europ%C3%A4ische_Gefahrenskala_f%C3%BCr_Lawinen). Die Skala existiert seit 1933 und richtet sich hauptsächlich an Wintersportler ausherhalb der Pisten.
 
 `enum AvalancheLevel
@@ -78,7 +78,7 @@ In diesem Enum stehen die fünf [europäischen Gefahrenstufen](https://de.wikipe
     gering, mäßig, erheblich, groß, sehr_groß
 }`
 
-## Risiko
+## `Risklevel`
 Hier sind die verschiedenen Risiken für Skitourende aufgelistet.
 
 `enum RiskLevel

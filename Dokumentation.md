@@ -101,16 +101,16 @@ Hier werden die Daten für den späteren Abruf in einer Datei gespeichert.
 * `public Map()`
 liest die Karte aus dem direkt im Konstruktor gespeicherten Pfad `const string fileaddress="data/map.txt"` ein und füllt die Felder der Klasse. Mehr im Abschnitt "Zu-Grunde-liegende Karte"
 ## Felder
-* `private const float Grid=250.0f;` //Gitter in m  
-* `private Position NWReference;` //Referenz Punkt am Nord-West Ende der Karte  
-* `private Position SEReference;` //Referenzpunkt gegenüber  
-* `private string UTMZoneReference;` //UTM Zonen Referenz, nicht benötigt im Weiteren  
-* `private double[][] MapData;` //Höhenrasterdaten
+* `private const float Grid=250.0f` Gitter in m  
+* `private Position NWReference` Referenz Punkt am Nord-West Ende der Karte  
+* `private Position SEReference` Referenzpunkt gegenüber  
+* `private string UTMZoneReference` UTM Zonen Referenz, nicht benötigt im Weiteren  
+* `private double[][] MapData` Höhenrasterdaten
 ## Methoden
-* `public bool PositionOnMap(Position position)` //gibt true zurück, wenn die übergebene Position sich auf der Karte befindet  
-* `public int getGradient(Position position)` //Berechnet den Gradienten an der Stelle der übergebenen Position auf Grundlage der Karte (`MapData`), prüft vorher `PositionOnMap`  
-* `public Direction? getDirection(Position position)` //Berechnet die Exposition/Himmelsrichtung an der übergebenen Position, prüft vorher `PositionOnMap`  
-* `public int getHeightAboveSL(Position position)` //Berechnet die Höhe über NN an der übergebenen Position auf Basis von bilinearer Interpolation, prüft vorher `PositionOnMap`  
+* `public bool PositionOnMap(Position position)` gibt true zurück, wenn die übergebene Position sich auf der Karte befindet  
+* `public int getGradient(Position position)` Berechnet den Gradienten an der Stelle der übergebenen Position auf Grundlage der Karte (`MapData`), prüft vorher `PositionOnMap`  
+* `public Direction? getDirection(Position position)` Berechnet die Exposition/Himmelsrichtung an der übergebenen Position, prüft vorher `PositionOnMap`  
+* `public int getHeightAboveSL(Position position)` Berechnet die Höhe über NN an der übergebenen Position auf Basis von bilinearer Interpolation, prüft vorher `PositionOnMap`  
 
 ## Zu-Grunde-liegende Karte
 Die Karte wird durch den Konstruktor unter dem Pfad `data/map.txt` geladen. Sie stellt ein Array dar, was aus der Textdatei geladen wird. Die Textdatei muss daher einem strengen Aufbau folgen, um vom Programm akzeptiert zu werden:
@@ -131,6 +131,14 @@ Die zur Zeit zu Grunde liegenden Daten sind künstlich erzeugt und entsprechen k
 Es sind die die Beträge der Werte folgender, auch als Peaks-function bekannten Funktion:  
 z =  3*(1-x)^2*exp(-(x^2) - (y+1)^2) - 10*(x/5 - x^3 - y^5)*exp(-x^2-y^2) - 1/3*exp(-(x+1)^2 - y^2)
 ![Softwareentwicklung_map](https://user-images.githubusercontent.com/102985804/179988180-dade45e4-84e5-4c11-8e81-e761cbe5bfa9.jpg)
+
+
+# **`Position` Doku**
+Feld, dass die Werte für geographische Länge (longitude, x-Wert, Rechtswert, Ost-West, ...) und Breite (latitude, y-Wert, Hochwert, Nord-Süd,  ...) zur Verwendung in generischen Datentypen in einer Variable zusammenfasst. Enthält für einfache Benutzung Konstruktor und ToString() Methode für die unkomplizierte Ausgabe.
+## Konstruktoren
+* `public Position(int x, int y)`
+## Methoden
+* `public override string ToString()` gibt String mit der Position in der Form "O"(x-Wert)"N"(y-Wert) zurück .
 
 
 # **`Warnings` Doku**

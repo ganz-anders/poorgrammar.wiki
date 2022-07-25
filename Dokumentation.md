@@ -156,3 +156,7 @@ Hier sind die verschiedenen Warnungen an die Skitourenden programiert. Werden du
 * `public static void Sound(object? caller,RiskEventArgs args)` löst einen Piepton aus.
 Eine Nachricht mit Ton und Text wäre folglich eine Kombination aus beidem.  
 * `public static void MessagewithFlashingLight(object? caller,RiskEventArgs args)` gibt eine Blinknachricht. Sie leuchtet fünf Mal abwechselnd rot (Intervall von 100ms) und schwarz (Intervall von 50ms). Ruft anschließend eine `PushMessage` auf.
+
+
+# **`WorkingPosition` Doku**
+Enthält Feld der Klasse bzw `struct` `Position` und eine einen `int` Wert `time`, der repräsentiert, wilange diese Position unverändert (Nutzer und System an dieser Stelle) bleibt. Von `SimulationSystem` genutzt um Route (`Queue` aus `WorkingPosition`s) zu speichern und zu verabeiten. Enthält Konstruktor der Signatur `public WorkingPosition(int time, int x, int y)`

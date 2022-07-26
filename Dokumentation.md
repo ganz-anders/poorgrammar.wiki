@@ -86,14 +86,14 @@ Hier sind die verschiedenen Risiken für Skitourende aufgelistet.
 
 
 # **`Logging`**
-Hier werden die Daten für den späteren Abruf in einer Datei gespeichert.
+Hier werden die Daten für den späteren Abruf in einer Protokoll-Datei gespeichert. Die Methoden der Klasse sind zum aktuellen Zeitpunkt keine `static` Methoden. Zur Verwendung muss daher ein Objekt dieser Klasse instanziert werden. Damit wird sichergestellt, dass durch den Konstruktor ein Dateipfad in der Variable `Filepath` abgelegt wird. Events können daher ebenfalls nur über Verweise auf ein Objekt der Klasse mit den Methoden verknüpft werden.
 ## Konstruktor
 * `public Logging(string filepath)` - Konstruktor der Klasse, notwendig bevor Methoden ausgeführt werden können, da filepath gefüllt sein muss.
 ## Felder
-* `private static string? Filepath` ist der Dateipfad unter der die Log-datei geschrieben wird.
+* `private string? Filepath` ist der Dateipfad unter der die Log-datei geschrieben wird.
 ## Methoden
-* `public static void LogPosition(object? caller, PositionChangedEventArgs args)` schreibt die Position mit Länge, Breite und aktueller Zeit in die Datei unter `filepath`, wird durch zugehöriges Event OnPositionChanged ausgelöst, wenn verknüpft. Gibt eine Warnung wenn das nicht möglich ist.  
-* `public static void LogWarning(object? caller,RiskEventArgs args)` schreibt die gesendeten Lawinenwarnungen in die Dateiunter `filepath`. Gibt eine Warnung wenn das nicht möglich ist.
+* `public void LogPosition(object? caller, PositionChangedEventArgs args)` schreibt die Position mit Länge, Breite und aktueller Zeit in die Datei unter `filepath`, wird durch zugehöriges Event OnPositionChanged ausgelöst, wenn verknüpft. Gibt eine Warnung wenn das nicht möglich ist.  
+* `public void LogWarning(object? caller,RiskEventArgs args)` schreibt die gesendeten Lawinenwarnungen in die Dateiunter `filepath`. Gibt eine Warnung wenn das nicht möglich ist.
 
 
 # **`Map`**
